@@ -41,6 +41,9 @@ GLM:
 
 - all outputs need to be listed here, even if you are not sure about their requirements. The `converter.py` needs the name here to generate `output_fields`
 
-**output_templates**
+**output_templates vs. output_callables**
 
-- can be a function or a string
+- if the field is in the input, use `output_templates`. For example, FSL sometimes requires out_file names in the input field. Otherwise, use `output_callables`.
+- `output_templates` can be a function or a string; `output_callables` can only be a function.
+- `output_templates` will use the same file extension and file path as the default setting; `output_callables` can allow you to change file extension and requires absolute file path specified. 
+- `output_templates` requires the field as `str`; `output_callables` requires the field as `File` (need to include `MultiOutputFile` and `MultiOutputObj` soon)
